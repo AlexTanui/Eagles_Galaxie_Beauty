@@ -1,0 +1,155 @@
+[00:00:00.508] Server  LOG     
+[00:00:00.508] Server  LOG       We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+[00:00:00.508] Server  LOG       The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+[00:00:00.508] Server  LOG       	- include was updated to add '.next/types/**/*.ts'
+[00:00:00.508] Server  LOG       	- include was updated to add '.next/dev/types/**/*.ts'
+[00:00:00.509] Server  LOG       	- plugins was updated to add { name: 'next' }
+[00:00:00.509] Server  LOG     
+[00:00:00.509] Server  LOG       The following mandatory changes were made to your tsconfig.json:
+
+[00:00:00.509] Server  LOG       	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+[00:00:00.509] Server  LOG     
+[00:00:00.571] Server  LOG     ✓ Ready in 411ms
+[00:00:00.667] Server  WARN    ⚠ Cross origin request detected from 10.2.50.56 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+[00:00:01.878] Server  ERROR   ⨯ ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:00:01.881] Server  ERROR   ⨯ ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:00:02.447] Browser ERROR   uncaughtError: Error: ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:00:02.468] Browser ERROR   uncaughtError: Error: ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+[00:00:02.644] Browser ERROR   ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:00:02.644] Browser ERROR   ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:00:02.646] Browser ERROR   ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:00:02.646] Browser ERROR   ./app/Navbar.tsx:2:1
+Module not found: Can't resolve './Components/PrimaryButton'
+  1 | import Image from "next/image";
+> 2 | import PrimaryButton from "./Components/PrimaryButton";
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  3 |
+  4 | export default function Navbar() {
+  5 |   return (
+
+Import trace:
+  Server Component:
+    ./app/Navbar.tsx
+    ./app/page.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+[00:00:23.540] Server  LOG     ✓ Compiled in 73ms
+[00:00:24.044] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:24.076] Browser INFO    %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold
+[00:00:24.682] Server  ERROR   ⨯ "The requested resource isn't a valid image for" "/eagle.png" "received" null
