@@ -2,3 +2,11 @@ fastapi==0.115.6
 uvicorn[standard]==0.32.1
 pydantic==2.10.3
 python-multipart==0.0.12
+numpy==2.5.5
+pillow==13.0.0
+anthropic==2.23.0
+opencv-python-headless==5.0.0.93  # YuNet face detection (app/pipeline/face.py)
+
+# dev / test
+pytest==9.2.0
+httpx==0.29.0
