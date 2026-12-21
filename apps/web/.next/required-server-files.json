@@ -99,7 +99,7 @@
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/Users/alextanui/Desktop/Eagle_Galaxies_Beauty/eagle-galaxies-app/apps/web",
+    "outputFileTracingRoot": "/Users/alextanui/Desktop/Eagle_Galaxies_Beauty/eagle-galaxies-app",
     "cacheComponents": false,
     "cacheLife": {
       "default": {
@@ -292,12 +292,12 @@
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "turbopack": {
-      "root": "/Users/alextanui/Desktop/Eagle_Galaxies_Beauty/eagle-galaxies-app/apps/web"
+      "root": "/Users/alextanui/Desktop/Eagle_Galaxies_Beauty/eagle-galaxies-app"
     },
     "distDirRoot": ".next"
   },
   "appDir": "/Users/alextanui/Desktop/Eagle_Galaxies_Beauty/eagle-galaxies-app/apps/web",
-  "relativeAppDir": "",
+  "relativeAppDir": "apps/web",
   "files": [
     ".next/routes-manifest.json",
     ".next/server/pages-manifest.json",

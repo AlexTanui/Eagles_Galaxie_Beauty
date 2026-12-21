@@ -45,6 +45,12 @@
       "regex": "^/favicon\\.ico(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/favicon\\.ico(?:/)?$"
+    },
+    {
+      "page": "/shade-match",
+      "regex": "^/shade\\-match(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/shade\\-match(?:/)?$"
     }
   ],
   "dataRoutes": [],
