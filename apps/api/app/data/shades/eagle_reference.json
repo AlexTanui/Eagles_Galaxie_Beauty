@@ -1,0 +1,1130 @@
+{
+  "source": {
+    "id": "eagle-reference",
+    "name": "generated reference scale",
+    "colour_source": "reference"
+  },
+  "fallback": true,
+  "shades": [
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 105C",
+      "shade_code": "105C",
+      "undertone": "cool",
+      "lab": [
+        85.0,
+        11.31,
+        11.31
+      ],
+      "hex": "#f2ccc0",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 105N",
+      "shade_code": "105N",
+      "undertone": "neutral",
+      "lab": [
+        85.0,
+        9.4,
+        12.94
+      ],
+      "hex": "#f0cdbc",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 105W",
+      "shade_code": "105W",
+      "undertone": "warm",
+      "lab": [
+        85.0,
+        7.51,
+        14.13
+      ],
+      "hex": "#edcfba",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 105O",
+      "shade_code": "105O",
+      "undertone": "olive",
+      "lab": [
+        85.0,
+        5.09,
+        12.61
+      ],
+      "hex": "#e8d0bd",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 110C",
+      "shade_code": "110C",
+      "undertone": "cool",
+      "lab": [
+        81.58,
+        12.5,
+        12.5
+      ],
+      "hex": "#ebc2b4",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 110N",
+      "shade_code": "110N",
+      "undertone": "neutral",
+      "lab": [
+        81.58,
+        10.39,
+        14.31
+      ],
+      "hex": "#e8c3b1",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 110W",
+      "shade_code": "110W",
+      "undertone": "warm",
+      "lab": [
+        81.58,
+        8.3,
+        15.61
+      ],
+      "hex": "#e6c5ae",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 110O",
+      "shade_code": "110O",
+      "undertone": "olive",
+      "lab": [
+        81.58,
+        5.63,
+        13.94
+      ],
+      "hex": "#e0c6b1",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 115C",
+      "shade_code": "115C",
+      "undertone": "cool",
+      "lab": [
+        78.16,
+        13.7,
+        13.7
+      ],
+      "hex": "#e4b8a9",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 115N",
+      "shade_code": "115N",
+      "undertone": "neutral",
+      "lab": [
+        78.16,
+        11.38,
+        15.67
+      ],
+      "hex": "#e1b9a5",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 115W",
+      "shade_code": "115W",
+      "undertone": "warm",
+      "lab": [
+        78.16,
+        9.09,
+        17.1
+      ],
+      "hex": "#debba2",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 115O",
+      "shade_code": "115O",
+      "undertone": "olive",
+      "lab": [
+        78.16,
+        6.17,
+        15.26
+      ],
+      "hex": "#d8bca5",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 120C",
+      "shade_code": "120C",
+      "undertone": "cool",
+      "lab": [
+        74.74,
+        14.89,
+        14.89
+      ],
+      "hex": "#ddae9d",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 120N",
+      "shade_code": "120N",
+      "undertone": "neutral",
+      "lab": [
+        74.74,
+        12.37,
+        17.03
+      ],
+      "hex": "#daaf99",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 120W",
+      "shade_code": "120W",
+      "undertone": "warm",
+      "lab": [
+        74.74,
+        9.88,
+        18.59
+      ],
+      "hex": "#d6b196",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 120O",
+      "shade_code": "120O",
+      "undertone": "olive",
+      "lab": [
+        74.74,
+        6.7,
+        16.59
+      ],
+      "hex": "#d0b39a",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 125C",
+      "shade_code": "125C",
+      "undertone": "cool",
+      "lab": [
+        71.32,
+        16.08,
+        16.08
+      ],
+      "hex": "#d5a392",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 125N",
+      "shade_code": "125N",
+      "undertone": "neutral",
+      "lab": [
+        71.32,
+        13.36,
+        18.39
+      ],
+      "hex": "#d2a58e",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 125W",
+      "shade_code": "125W",
+      "undertone": "warm",
+      "lab": [
+        71.32,
+        10.67,
+        20.08
+      ],
+      "hex": "#cfa78b",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 125O",
+      "shade_code": "125O",
+      "undertone": "olive",
+      "lab": [
+        71.32,
+        7.24,
+        17.92
+      ],
+      "hex": "#c8a98e",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 130C",
+      "shade_code": "130C",
+      "undertone": "cool",
+      "lab": [
+        67.89,
+        17.3,
+        17.3
+      ],
+      "hex": "#ce9987",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 130N",
+      "shade_code": "130N",
+      "undertone": "neutral",
+      "lab": [
+        67.89,
+        14.38,
+        19.79
+      ],
+      "hex": "#cb9b83",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 130W",
+      "shade_code": "130W",
+      "undertone": "warm",
+      "lab": [
+        67.89,
+        11.48,
+        21.6
+      ],
+      "hex": "#c79d7f",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 130O",
+      "shade_code": "130O",
+      "undertone": "olive",
+      "lab": [
+        67.89,
+        7.79,
+        19.28
+      ],
+      "hex": "#c0a083",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 135C",
+      "shade_code": "135C",
+      "undertone": "cool",
+      "lab": [
+        64.47,
+        18.6,
+        18.6
+      ],
+      "hex": "#c78f7c",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 135N",
+      "shade_code": "135N",
+      "undertone": "neutral",
+      "lab": [
+        64.47,
+        15.46,
+        21.28
+      ],
+      "hex": "#c39177",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 135W",
+      "shade_code": "135W",
+      "undertone": "warm",
+      "lab": [
+        64.47,
+        12.35,
+        23.22
+      ],
+      "hex": "#c09374",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 135O",
+      "shade_code": "135O",
+      "undertone": "olive",
+      "lab": [
+        64.47,
+        8.38,
+        20.73
+      ],
+      "hex": "#b89678",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 140C",
+      "shade_code": "140C",
+      "undertone": "cool",
+      "lab": [
+        61.05,
+        19.9,
+        19.9
+      ],
+      "hex": "#c08571",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 140N",
+      "shade_code": "140N",
+      "undertone": "neutral",
+      "lab": [
+        61.05,
+        16.54,
+        22.77
+      ],
+      "hex": "#bc886c",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 140W",
+      "shade_code": "140W",
+      "undertone": "warm",
+      "lab": [
+        61.05,
+        13.21,
+        24.85
+      ],
+      "hex": "#b88a68",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 140O",
+      "shade_code": "140O",
+      "undertone": "olive",
+      "lab": [
+        61.05,
+        8.96,
+        22.18
+      ],
+      "hex": "#b08d6d",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 145C",
+      "shade_code": "145C",
+      "undertone": "cool",
+      "lab": [
+        57.63,
+        21.2,
+        21.2
+      ],
+      "hex": "#b97c67",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 145N",
+      "shade_code": "145N",
+      "undertone": "neutral",
+      "lab": [
+        57.63,
+        17.63,
+        24.26
+      ],
+      "hex": "#b57e61",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 145W",
+      "shade_code": "145W",
+      "undertone": "warm",
+      "lab": [
+        57.63,
+        14.08,
+        26.48
+      ],
+      "hex": "#b0805d",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 145O",
+      "shade_code": "145O",
+      "undertone": "olive",
+      "lab": [
+        57.63,
+        9.55,
+        23.63
+      ],
+      "hex": "#a88362",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 150C",
+      "shade_code": "150C",
+      "undertone": "cool",
+      "lab": [
+        54.21,
+        21.72,
+        21.72
+      ],
+      "hex": "#b0735d",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 150N",
+      "shade_code": "150N",
+      "undertone": "neutral",
+      "lab": [
+        54.21,
+        18.05,
+        24.85
+      ],
+      "hex": "#ac7558",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 150W",
+      "shade_code": "150W",
+      "undertone": "warm",
+      "lab": [
+        54.21,
+        14.42,
+        27.12
+      ],
+      "hex": "#a77753",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 150O",
+      "shade_code": "150O",
+      "undertone": "olive",
+      "lab": [
+        54.21,
+        9.78,
+        24.21
+      ],
+      "hex": "#9f7b58",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 155C",
+      "shade_code": "155C",
+      "undertone": "cool",
+      "lab": [
+        50.79,
+        21.27,
+        21.27
+      ],
+      "hex": "#a56a56",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 155N",
+      "shade_code": "155N",
+      "undertone": "neutral",
+      "lab": [
+        50.79,
+        17.68,
+        24.34
+      ],
+      "hex": "#a16d50",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 155W",
+      "shade_code": "155W",
+      "undertone": "warm",
+      "lab": [
+        50.79,
+        14.12,
+        26.56
+      ],
+      "hex": "#9d6f4c",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 155O",
+      "shade_code": "155O",
+      "undertone": "olive",
+      "lab": [
+        50.79,
+        9.58,
+        23.71
+      ],
+      "hex": "#967251",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 160C",
+      "shade_code": "160C",
+      "undertone": "cool",
+      "lab": [
+        47.37,
+        20.83,
+        20.83
+      ],
+      "hex": "#9b624e",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 160N",
+      "shade_code": "160N",
+      "undertone": "neutral",
+      "lab": [
+        47.37,
+        17.31,
+        23.83
+      ],
+      "hex": "#976449",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 160W",
+      "shade_code": "160W",
+      "undertone": "warm",
+      "lab": [
+        47.37,
+        13.83,
+        26.01
+      ],
+      "hex": "#936745",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 160O",
+      "shade_code": "160O",
+      "undertone": "olive",
+      "lab": [
+        47.37,
+        9.38,
+        23.21
+      ],
+      "hex": "#8c6a4a",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 165C",
+      "shade_code": "165C",
+      "undertone": "cool",
+      "lab": [
+        43.95,
+        20.38,
+        20.38
+      ],
+      "hex": "#915a47",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 165N",
+      "shade_code": "165N",
+      "undertone": "neutral",
+      "lab": [
+        43.95,
+        16.94,
+        23.32
+      ],
+      "hex": "#8d5c42",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 165W",
+      "shade_code": "165W",
+      "undertone": "warm",
+      "lab": [
+        43.95,
+        13.53,
+        25.45
+      ],
+      "hex": "#895f3e",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 165O",
+      "shade_code": "165O",
+      "undertone": "olive",
+      "lab": [
+        43.95,
+        9.18,
+        22.71
+      ],
+      "hex": "#826143",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 170C",
+      "shade_code": "170C",
+      "undertone": "cool",
+      "lab": [
+        40.53,
+        19.93,
+        19.93
+      ],
+      "hex": "#875240",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 170N",
+      "shade_code": "170N",
+      "undertone": "neutral",
+      "lab": [
+        40.53,
+        16.57,
+        22.81
+      ],
+      "hex": "#83543b",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 170W",
+      "shade_code": "170W",
+      "undertone": "warm",
+      "lab": [
+        40.53,
+        13.23,
+        24.89
+      ],
+      "hex": "#7f5737",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 170O",
+      "shade_code": "170O",
+      "undertone": "olive",
+      "lab": [
+        40.53,
+        8.98,
+        22.22
+      ],
+      "hex": "#79593c",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 175C",
+      "shade_code": "175C",
+      "undertone": "cool",
+      "lab": [
+        37.11,
+        19.28,
+        19.28
+      ],
+      "hex": "#7d4b39",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 175N",
+      "shade_code": "175N",
+      "undertone": "neutral",
+      "lab": [
+        37.11,
+        16.02,
+        22.06
+      ],
+      "hex": "#794d34",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 175W",
+      "shade_code": "175W",
+      "undertone": "warm",
+      "lab": [
+        37.11,
+        12.8,
+        24.07
+      ],
+      "hex": "#764f31",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 175O",
+      "shade_code": "175O",
+      "undertone": "olive",
+      "lab": [
+        37.11,
+        8.68,
+        21.49
+      ],
+      "hex": "#6f5135",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 180C",
+      "shade_code": "180C",
+      "undertone": "cool",
+      "lab": [
+        33.68,
+        18.53,
+        18.53
+      ],
+      "hex": "#724333",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 180N",
+      "shade_code": "180N",
+      "undertone": "neutral",
+      "lab": [
+        33.68,
+        15.41,
+        21.2
+      ],
+      "hex": "#6f452e",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 180W",
+      "shade_code": "180W",
+      "undertone": "warm",
+      "lab": [
+        33.68,
+        12.31,
+        23.14
+      ],
+      "hex": "#6c472b",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 180O",
+      "shade_code": "180O",
+      "undertone": "olive",
+      "lab": [
+        33.68,
+        8.35,
+        20.66
+      ],
+      "hex": "#664a2f",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 185C",
+      "shade_code": "185C",
+      "undertone": "cool",
+      "lab": [
+        30.26,
+        17.79,
+        17.79
+      ],
+      "hex": "#683c2c",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 185N",
+      "shade_code": "185N",
+      "undertone": "neutral",
+      "lab": [
+        30.26,
+        14.79,
+        20.35
+      ],
+      "hex": "#653e28",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 185W",
+      "shade_code": "185W",
+      "undertone": "warm",
+      "lab": [
+        30.26,
+        11.81,
+        22.21
+      ],
+      "hex": "#624025",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 185O",
+      "shade_code": "185O",
+      "undertone": "olive",
+      "lab": [
+        30.26,
+        8.01,
+        19.83
+      ],
+      "hex": "#5c4229",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 190C",
+      "shade_code": "190C",
+      "undertone": "cool",
+      "lab": [
+        26.84,
+        17.04,
+        17.04
+      ],
+      "hex": "#5e3526",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 190N",
+      "shade_code": "190N",
+      "undertone": "neutral",
+      "lab": [
+        26.84,
+        14.17,
+        19.5
+      ],
+      "hex": "#5b3622",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 190W",
+      "shade_code": "190W",
+      "undertone": "warm",
+      "lab": [
+        26.84,
+        11.32,
+        21.28
+      ],
+      "hex": "#58381f",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 190O",
+      "shade_code": "190O",
+      "undertone": "olive",
+      "lab": [
+        26.84,
+        7.68,
+        19.0
+      ],
+      "hex": "#533a23",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 195C",
+      "shade_code": "195C",
+      "undertone": "cool",
+      "lab": [
+        23.42,
+        16.3,
+        16.3
+      ],
+      "hex": "#542e20",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 195N",
+      "shade_code": "195N",
+      "undertone": "neutral",
+      "lab": [
+        23.42,
+        13.55,
+        18.65
+      ],
+      "hex": "#522f1c",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 195W",
+      "shade_code": "195W",
+      "undertone": "warm",
+      "lab": [
+        23.42,
+        10.82,
+        20.35
+      ],
+      "hex": "#4f311a",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 195O",
+      "shade_code": "195O",
+      "undertone": "olive",
+      "lab": [
+        23.42,
+        7.34,
+        18.17
+      ],
+      "hex": "#4a331d",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 200C",
+      "shade_code": "200C",
+      "undertone": "cool",
+      "lab": [
+        20.0,
+        15.56,
+        15.56
+      ],
+      "hex": "#4b271a",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 200N",
+      "shade_code": "200N",
+      "undertone": "neutral",
+      "lab": [
+        20.0,
+        12.93,
+        17.8
+      ],
+      "hex": "#482817",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 200W",
+      "shade_code": "200W",
+      "undertone": "warm",
+      "lab": [
+        20.0,
+        10.33,
+        19.42
+      ],
+      "hex": "#462a14",
+      "verified": false
+    },
+    {
+      "brand": "Eagle Galaxies",
+      "product": "Reference Scale",
+      "shade_name": "Reference 200O",
+      "shade_code": "200O",
+      "undertone": "olive",
+      "lab": [
+        20.0,
+        7.01,
+        17.34
+      ],
+      "hex": "#412c17",
+      "verified": false
+    }
+  ]
+}

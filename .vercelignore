@@ -1,0 +1,15 @@
+# Keep uploads small and never ship local data or secrets.
+**/.venv
+**/node_modules
+**/.next
+**/__pycache__
+**/.pytest_cache
+**/*.pyc
+**/.env*
+/apps/api/data
+/apps/api/tests
+/apps/mobile
+/data
+/ml
+/infra
+/docs
