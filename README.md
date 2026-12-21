@@ -33,7 +33,7 @@ docs/      API contract, privacy
 ```bash
 # API
 cd apps/api
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt
 export ANTHROPIC_API_KEY=...        # optional: without it the assistant returns a friendly 503
 .venv/bin/uvicorn app.main:app --reload --port 8000
 .venv/bin/python -m pytest          # tests
@@ -43,6 +43,12 @@ cd apps/web
 npm install
 npm run dev                         # http://localhost:3000
 ```
+
+## Deploy and iOS app
+
+The website and API deploy together to Vercel (`vercel.json`), and
+`apps/mobile` is a Capacitor iOS app that opens the deployed site. Steps are
+in [docs/deployment.md](docs/deployment.md).
 
 ## Shade data
 

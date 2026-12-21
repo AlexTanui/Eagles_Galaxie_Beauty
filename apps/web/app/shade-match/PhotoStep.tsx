@@ -40,8 +40,8 @@ export default function PhotoStep({
       setError("That file isn't a photo. Please choose a JPG or PNG.");
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
-      setError("That photo is over 10 MB. Please choose a smaller one.");
+    if (file.size > 30 * 1024 * 1024) {
+      setError("That photo is over 30 MB. Please choose a smaller one.");
       return;
     }
     onPoint(null);

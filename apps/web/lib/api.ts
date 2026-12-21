@@ -1,6 +1,11 @@
 // Typed client for the Eagle Galaxies FastAPI backend (apps/api).
 
-export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+// On Vercel the API is served from the same site under /api (see vercel.json),
+// so no URL needs configuring there. Locally it runs on port 8000.
+export const API_URL = (
+  process.env.NEXT_PUBLIC_API_URL ??
+  (process.env.NEXT_PUBLIC_VERCEL_ENV ? "/api" : "http://localhost:8000")
+).replace(/\/$/, "");
 
 export type Undertone = "cool" | "neutral" | "warm" | "olive";
 
@@ -86,13 +91,39 @@ async function request(path: string, init: RequestInit): Promise<Response> {
   }
 }
 
+const MAX_UPLOAD_SIDE = 1600;
+
+// Phone photos can be 5-12 MB, over the hosting upload limit (4.5 MB on Vercel).
+// Skin sampling needs far less detail, so scale large photos down to a high-quality
+// JPEG first. createImageBitmap applies the photo's EXIF rotation, and tap points
+// are fractions of the image, so they still line up. Falls back to the original.
+async function shrinkForUpload(photo: File): Promise<Blob> {
+  try {
+    const bitmap = await createImageBitmap(photo);
+    const scale = MAX_UPLOAD_SIDE / Math.max(bitmap.width, bitmap.height);
+    if (scale >= 1 && photo.size < 3 * 1024 * 1024) {
+      bitmap.close();
+      return photo;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * Math.min(scale, 1));
+    canvas.height = Math.round(bitmap.height * Math.min(scale, 1));
+    canvas.getContext("2d")!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.92));
+    return blob ?? photo;
+  } catch {
+    return photo;
+  }
+}
+
 export async function analysePhoto(
   photo: File,
   quiz: Questionnaire,
   point: { x: number; y: number } | null,
 ): Promise<AnalyseResult> {
   const form = new FormData();
-  form.append("image", photo);
+  form.append("image", await shrinkForUpload(photo));
   for (const [key, value] of Object.entries(quiz)) {
     if (value) form.append(key, value);
   }

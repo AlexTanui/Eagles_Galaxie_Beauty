@@ -1,0 +1,13 @@
+{
+  "appId": "com.eaglegalaxies.shadematch",
+  "appName": "Eagle Galaxies",
+  "webDir": "www",
+  "server": {
+    "url": "https://eagle-galaxies.vercel.app",
+    "cleartext": false
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#0b0b0f"
+  }
+}

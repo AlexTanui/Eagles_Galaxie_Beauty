@@ -18,10 +18,13 @@ AI_ENABLED = os.getenv("AI_ENABLED", "1") != "0"
 MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
 
 # SQLite file holding sessions and results (derived numbers only, never photos).
-DATABASE_PATH = os.getenv(
-    "DATABASE_PATH",
-    os.path.join(os.path.dirname(__file__), "..", "..", "data", "eagle.db"),
+# On Vercel only /tmp is writable, and it is per instance (see docs/deployment.md).
+_DEFAULT_DB = (
+    "/tmp/eagle.db"
+    if os.getenv("VERCEL")
+    else os.path.join(os.path.dirname(__file__), "..", "..", "data", "eagle.db")
 )
+DATABASE_PATH = os.getenv("DATABASE_PATH", _DEFAULT_DB)
 
 # Results are deleted automatically after this many hours.
 RESULT_TTL_HOURS = float(os.getenv("RESULT_TTL_HOURS", str(24 * 7)))
