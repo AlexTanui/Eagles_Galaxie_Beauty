@@ -53,6 +53,9 @@ class ShadeRecommendation(BaseModel):
     hex: str
     delta_e: float = Field(..., description="CIEDE2000 distance to your skin; under ~2 is a very close match")
     verified: bool
+    # "measured", "approximate" (from retailer swatch images) or "reference" (not a real product)
+    colour_source: Literal["measured", "approximate", "reference"] = "reference"
+    description: Optional[str] = None  # the brand's own shade description
 
 
 class AnalyseResponse(BaseModel):

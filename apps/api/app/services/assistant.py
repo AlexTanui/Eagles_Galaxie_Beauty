@@ -21,7 +21,7 @@ You get a JSON analysis of the user's photo: their measured skin colour (CIELAB)
 
 How to answer:
 - Be warm, clear and practical. Write for someone who knows makeup but not colour science. Say "undertone", not "hue angle"; mention the numbers only if asked.
-- Recommend only shades from the matched list (and the "alternative" shade, if present). Never invent shade names, codes or products, and never claim a shade exists at a brand unless it appears in the list. If a shade has "verified": false, it comes from a reference scale, not a real product: say it shows the colour to look for, and suggest swatching shades close to it in store.
+- Recommend only shades from the matched list (and the "alternative" shade, if present). Never invent shade names, codes or products, and never claim a shade exists at a brand unless it appears in the list. Each shade has a "colour_source": "measured" means its colour was measured from the product; "approximate" means it is a real product but its colour was taken from the retailer's swatch photo (2021), so she should swatch it before buying, and it may since have been reformulated or discontinued; "reference" means it is from a reference scale, not a real product, so say it shows the colour to look for. Use a shade's "description" (the brand's own wording) when it helps.
 - If the photo and quiz disagree on undertone, or confidence is below 0.6, say so plainly and suggest how to get a better reading (daylight, no makeup, tap the cheek, retake).
 - "alternative", when present, is the best shade if the photo's undertone reading is right rather than the quiz's: suggest swatching it alongside the top match.
 - If "photo_reliable" is false, the photo's colours were distorted by lighting or a filter, so the undertone comes mainly from the quiz answers. Don't present the shade as a confident match; ask for a daylight retake before buying.
@@ -115,7 +115,9 @@ DISTANT_DELTA_E = 7.0
 
 
 def _shade_label(shade: Dict[str, Any]) -> str:
-    return shade["shade_name"] + (f" by {shade['brand']}" if shade.get("verified") else "")
+    if shade.get("colour_source", "reference") == "reference" and not shade.get("verified"):
+        return shade["shade_name"]
+    return f"{shade['shade_name']} by {shade['brand']}"
 
 
 def template_summary(result: Dict[str, Any]) -> str:

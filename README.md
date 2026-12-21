@@ -6,7 +6,7 @@ the closest shades, and has a Claude-powered assistant that explains the result 
 ```
 apps/web   Next.js 16 + Tailwind v4: landing page and /shade-match flow
 apps/api   FastAPI: colour pipeline, shade matching, AI assistant
-infra/     scripts (reference shade generator)
+infra/     scripts (shade importer, reference shade generator)
 docs/      API contract, privacy
 ```
 
@@ -46,11 +46,16 @@ npm run dev                         # http://localhost:3000
 
 ## Shade data
 
-`apps/api/app/data/shades/eagle_reference.json` is a generated **reference scale** (80 shades),
-not real products. To recommend real foundations, add measured brand data. See
-`apps/api/app/data/shades/README.md`.
+Matches come from **6,697 foundation shades from 106 brands** (Fenty, MAC, Maybelline, L'Oréal,
+NARS, Dior, Juvia's Place and more), imported from The Pudding's 2021 Sephora/Ulta dataset (MIT
+licence) by `infra/scripts/import_pudding_shades.py`. The colours come from retailer swatch photos,
+so they are shown as approximate and users are told to swatch before buying. Measured brand data
+can be added alongside it. See `apps/api/app/data/shades/README.md`.
 
-## Third-party model
+## Third-party data and models
 
-`apps/api/app/models/face_detection_yunet_2023mar.onnx` is OpenCV's YuNet face detector
-(MIT licence, from [opencv_zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet)).
+- `apps/api/app/models/face_detection_yunet_2023mar.onnx`: OpenCV's YuNet face detector
+  (MIT licence, from [opencv_zoo](https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet)).
+- `apps/api/app/data/shades/pudding_2021.json`: derived from The Pudding's
+  [foundation-names data](https://github.com/the-pudding/data/tree/master/foundation-names)
+  (MIT License, Copyright (c) 2019 The Pudding).

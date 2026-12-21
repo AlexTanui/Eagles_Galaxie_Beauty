@@ -34,6 +34,7 @@ export default function Page() {
         </div>
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5">
+          <Pill>6,600+ shades from 100+ brands</Pill>
           <Pill>Fair to deep skin tones</Pill>
           <Pill>Undertones + depth analysis</Pill>
           <Pill>AI shade assistant</Pill>

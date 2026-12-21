@@ -29,6 +29,8 @@ def _shade_out(m: Match, rank: int) -> dict:
         "hex": m.shade.hex,
         "delta_e": m.delta_e,
         "verified": m.shade.verified,
+        "colour_source": m.shade.colour_source,
+        "description": m.shade.description,
     }
 
 

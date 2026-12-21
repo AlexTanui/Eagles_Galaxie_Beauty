@@ -59,7 +59,13 @@ def main() -> None:
                 }
             )
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({"source": "generated reference scale", "shades": shades}, indent=2) + "\n")
+    out = {
+        "source": {"id": "eagle-reference", "name": "generated reference scale", "colour_source": "reference"},
+        # Used only when no real brand shade table is present (see matcher.load_shades).
+        "fallback": True,
+        "shades": shades,
+    }
+    OUT.write_text(json.dumps(out, indent=2) + "\n")
     print(f"wrote {len(shades)} shades to {OUT}")
 
 

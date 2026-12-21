@@ -7,7 +7,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import List, Optional, Tuple
 
-from app.pipeline.color import delta_e_2000, hex_to_lab, lab_to_hex
+import numpy as np
+
+from app.pipeline.color import delta_e_2000_many, hex_to_lab, lab_to_hex
 
 SHADES_DIR = Path(__file__).resolve().parents[1] / "data" / "shades"
 
@@ -39,6 +41,10 @@ class Shade:
     lab: Tuple[float, float, float]
     hex: str
     verified: bool
+    # "measured" (spectrophotometer, verified), "approximate" (from retailer swatch
+    # images) or "reference" (our generated scale, not a real product).
+    colour_source: str = "reference"
+    description: Optional[str] = None
 
 
 @dataclass
@@ -50,10 +56,21 @@ class Match:
 
 @lru_cache(maxsize=1)
 def load_shades(directory: Path = SHADES_DIR) -> Tuple[Shade, ...]:
-    shades: List[Shade] = []
+    """All shade tables in directory. Tables marked "fallback" (the reference scale)
+    are used only when no real brand table is present."""
+    tables = []
     for path in sorted(directory.glob("*.json")):
-        for s in json.loads(path.read_text())["shades"]:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        source = data.get("source") if isinstance(data.get("source"), dict) else {}
+        tables.append((bool(data.get("fallback")), source.get("colour_source"), data["shades"]))
+    if any(not fallback for fallback, _, _ in tables):
+        tables = [t for t in tables if not t[0]]
+
+    shades: List[Shade] = []
+    for _, table_colour_source, rows in tables:
+        for s in rows:
             lab = tuple(s["lab"]) if s.get("lab") else tuple(float(v) for v in hex_to_lab(s["hex"]))
+            verified = bool(s.get("verified", False))
             shades.append(
                 Shade(
                     brand=s["brand"],
@@ -63,12 +80,21 @@ def load_shades(directory: Path = SHADES_DIR) -> Tuple[Shade, ...]:
                     undertone=s.get("undertone", "neutral"),
                     lab=lab,
                     hex=s.get("hex") or lab_to_hex(lab),
-                    verified=bool(s.get("verified", False)),
+                    verified=verified,
+                    colour_source=s.get("colour_source")
+                    or table_colour_source
+                    or ("measured" if verified else "reference"),
+                    description=s.get("description"),
                 )
             )
     if not shades:
         raise RuntimeError(f"No shade tables found in {directory}")
     return tuple(shades)
+
+
+@lru_cache(maxsize=4)
+def _lab_matrix(shades: Tuple[Shade, ...]) -> np.ndarray:
+    return np.array([s.lab for s in shades], dtype=np.float64)
 
 
 def undertone_penalty(a: str, b: str) -> float:
@@ -80,11 +106,12 @@ def undertone_penalty(a: str, b: str) -> float:
 
 
 def rank_shades(lab, undertone: str, limit: int = 5, shades=None) -> List[Match]:
-    shades = shades if shades is not None else load_shades()
-    matches = []
-    for shade in shades:
-        de = delta_e_2000(lab, shade.lab)
-        matches.append(Match(shade, round(de, 2), round(de + undertone_penalty(undertone, shade.undertone), 2)))
+    shades = tuple(shades) if shades is not None else load_shades()
+    distances = delta_e_2000_many(lab, _lab_matrix(shades))
+    matches = [
+        Match(shade, round(float(de), 2), round(float(de) + undertone_penalty(undertone, shade.undertone), 2))
+        for shade, de in zip(shades, distances)
+    ]
     matches.sort(key=lambda m: m.score)
     allowed = COMPATIBLE.get(undertone, set(COMPATIBLE))
     in_family = [m for m in matches if m.shade.undertone in allowed]

@@ -29,7 +29,14 @@ function capitalise(s: string) {
   return s.charAt(0).toUpperCase() + s.slice(1).replace("-", " ");
 }
 
+function sourceOf(shade: ShadeRecommendation) {
+  return shade.colour_source ?? (shade.verified ? "measured" : "reference");
+}
+
 function ShadeRow({ shade }: { shade: ShadeRecommendation }) {
+  const source = sourceOf(shade);
+  const isProduct = source !== "reference";
+  const showCode = shade.shade_code && shade.shade_code !== shade.shade_name;
   return (
     <li className="flex items-center gap-4 rounded-2xl bg-black/25 ring-1 ring-white/10 p-3">
       <span
@@ -38,10 +45,28 @@ function ShadeRow({ shade }: { shade: ShadeRecommendation }) {
         style={{ backgroundColor: shade.hex }}
       />
       <div className="min-w-0 flex-1">
-        <div className="font-semibold text-white/90 truncate">{shade.shade_name}</div>
-        <div className="text-xs text-white/50 truncate">
-          {shade.verified ? `${shade.brand} · ${shade.product}` : "Reference shade"} · {shade.undertone}
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="font-semibold text-white/90 truncate">
+            {isProduct ? `${shade.brand} · ${shade.shade_name}` : shade.shade_name}
+            {showCode && <span className="font-normal text-white/50"> ({shade.shade_code})</span>}
+          </span>
+          {source === "approximate" && (
+            <span
+              title="Colour taken from the retailer's swatch photo. Swatch before buying."
+              className="shrink-0 rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wide text-white/55 ring-1 ring-white/15"
+            >
+              Approx.
+            </span>
+          )}
         </div>
+        <div className="text-xs text-white/50 truncate">
+          {isProduct ? shade.product : "Reference shade"} · {shade.undertone}
+        </div>
+        {shade.description && (
+          <div className="mt-0.5 text-xs text-white/40 truncate" title={shade.description}>
+            {shade.description}
+          </div>
+        )}
       </div>
       <div className="text-right shrink-0">
         <div className="text-sm font-semibold text-white/85">{matchLabel(shade.delta_e)}</div>
@@ -257,7 +282,8 @@ export default function Results({
   const confidencePct = Math.round(result.confidence * 100);
   // Same thresholds as the API's summary (LOW_CONFIDENCE, DISTANT_DELTA_E).
   const lowConfidence = result.confidence < 0.4 || top.delta_e > 7;
-  const usesReference = recommendations.some((r) => !r.verified);
+  const usesReference = recommendations.some((r) => sourceOf(r) === "reference");
+  const usesApproximate = recommendations.some((r) => sourceOf(r) === "approximate");
 
   return (
     <div className="grid gap-6">
@@ -340,13 +366,28 @@ export default function Results({
             <h3 className="font-bold text-white/90">Closest shades</h3>
             <ol className="mt-4 grid gap-2.5">
               {recommendations.map((s) => (
-                <ShadeRow key={`${s.brand}-${s.shade_name}`} shade={s} />
+                <ShadeRow key={`${s.brand}-${s.product}-${s.shade_name}-${s.shade_code}`} shade={s} />
               ))}
             </ol>
+            {usesApproximate && (
+              <p className="mt-4 text-xs text-white/45 leading-relaxed">
+                Brand shade colours come from retailer swatch photos collected in 2021 (
+                <a
+                  href="https://github.com/the-pudding/data/tree/master/foundation-names"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  The Pudding
+                </a>
+                ), so they&apos;re approximate and some shades may have changed since. Always swatch on your jawline
+                in daylight before buying.
+              </p>
+            )}
             {usesReference && (
               <p className="mt-4 text-xs text-white/45 leading-relaxed">
-                Reference shades show the exact colour to look for. Brand-specific matches are coming soon. Until
-                then, swatch the closest shades on your jawline in daylight.
+                Reference shades show the exact colour to look for. Swatch the closest shades on your jawline in
+                daylight.
               </p>
             )}
           </Card>

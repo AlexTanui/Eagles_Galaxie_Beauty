@@ -73,24 +73,54 @@ def test_questionnaire_shifts_undertone_and_flags_disagreement():
 
 # --- matching -------------------------------------------------------------
 
+def reference_shades():
+    """Only the generated reference scale (load_shades() skips it when brand tables exist)."""
+    import shutil
+    import tempfile
+    from pathlib import Path
+
+    from app.pipeline.matcher import SHADES_DIR
+
+    tmp = Path(tempfile.mkdtemp())
+    shutil.copy(SHADES_DIR / "eagle_reference.json", tmp)
+    return load_shades(tmp)
+
+
 def test_reference_palette_loaded():
-    shades = load_shades()
-    assert len(shades) >= 80
+    shades = reference_shades()
+    assert len(shades) == 80
     assert {s.undertone for s in shades} == {"cool", "neutral", "warm", "olive"}
+    assert all(s.colour_source == "reference" for s in shades)
 
 
 def test_exact_shade_ranks_first():
-    target = next(s for s in load_shades() if s.shade_code == "160W")
-    best = rank_shades(target.lab, "warm")[0]
+    shades = reference_shades()
+    target = next(s for s in shades if s.shade_code == "160W")
+    best = rank_shades(target.lab, "warm", shades=shades)[0]
     assert best.shade.shade_code == "160W" and best.delta_e < 0.01
 
 
 def test_undertone_penalty_changes_ranking():
-    by_code = {s.shade_code: s for s in load_shades()}
+    shades = reference_shades()
+    by_code = {s.shade_code: s for s in shades}
     n, w = by_code["140N"].lab, by_code["140W"].lab
     lab = tuple((x + y) / 2 for x, y in zip(n, w))  # halfway between neutral and warm
-    assert rank_shades(lab, "warm")[0].shade.shade_code == "140W"
-    assert rank_shades(lab, "cool")[0].shade.shade_code == "140N"
+    assert rank_shades(lab, "warm", shades=shades)[0].shade.shade_code == "140W"
+    assert rank_shades(lab, "cool", shades=shades)[0].shade.shade_code == "140N"
+
+
+def test_brand_table_replaces_reference_scale():
+    shades = load_shades()
+    assert len(shades) > 6000
+    assert len({s.brand for s in shades}) > 100
+    assert not any(s.colour_source == "reference" for s in shades)
+    assert {s.undertone for s in shades} == {"cool", "neutral", "warm", "olive"}
+
+
+def test_brand_matches_come_from_several_brands():
+    top = rank_shades((65.0, 14.0, 24.0), "warm", limit=5)
+    assert len({m.shade.brand for m in top}) == 5
+    assert all(m.shade.colour_source == "approximate" for m in top)
 
 
 def test_confidence_bounds():

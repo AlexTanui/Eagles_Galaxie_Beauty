@@ -1,5 +1,10 @@
 {
-  "source": "generated reference scale",
+  "source": {
+    "id": "eagle-reference",
+    "name": "generated reference scale",
+    "colour_source": "reference"
+  },
+  "fallback": true,
   "shades": [
     {
       "brand": "Eagle Galaxies",

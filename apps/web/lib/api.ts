@@ -21,6 +21,10 @@ export type ShadeRecommendation = {
   hex: string;
   delta_e: number;
   verified: boolean;
+  /** measured: from the product; approximate: from retailer swatch photos; reference: not a real product. */
+  colour_source?: "measured" | "approximate" | "reference";
+  /** The brand's own shade description, e.g. "for light skin with warm yellow undertones". */
+  description?: string | null;
 };
 
 export type AnalyseResult = {

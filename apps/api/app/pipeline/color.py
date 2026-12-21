@@ -136,3 +136,51 @@ def delta_e_2000(lab1, lab2) -> float:
     return math.sqrt(
         (dLp / Sl) ** 2 + (dCp / Sc) ** 2 + (dHp / Sh) ** 2 + Rt * (dCp / Sc) * (dHp / Sh)
     )
+
+
+def delta_e_2000_many(lab, labs: np.ndarray) -> np.ndarray:
+    """CIEDE2000 from one colour to each row of labs (N x 3). Same maths as delta_e_2000,
+    vectorised: matching against thousands of shades takes about a millisecond."""
+    L1, a1, b1 = (float(v) for v in lab)
+    labs = np.asarray(labs, dtype=np.float64)
+    L2, a2, b2 = labs[:, 0], labs[:, 1], labs[:, 2]
+
+    C1, C2 = math.hypot(a1, b1), np.hypot(a2, b2)
+    Cbar = (C1 + C2) / 2
+    G = 0.5 * (1 - np.sqrt(Cbar**7 / (Cbar**7 + 25**7)))
+    a1p, a2p = (1 + G) * a1, (1 + G) * a2
+    C1p, C2p = np.hypot(a1p, b1), np.hypot(a2p, b2)
+    h1p = np.where(C1p != 0, np.degrees(np.arctan2(b1, a1p)) % 360, 0.0)
+    h2p = np.where(C2p != 0, np.degrees(np.arctan2(b2, a2p)) % 360, 0.0)
+
+    dLp = L2 - L1
+    dCp = C2p - C1p
+    diff = h2p - h1p
+    dhp = np.where(np.abs(diff) <= 180, diff, np.where(diff > 180, diff - 360, diff + 360))
+    dhp = np.where(C1p * C2p == 0, 0.0, dhp)
+    dHp = 2 * np.sqrt(C1p * C2p) * np.sin(np.radians(dhp / 2))
+
+    Lbarp = (L1 + L2) / 2
+    Cbarp = (C1p + C2p) / 2
+    hsum = h1p + h2p
+    hbarp = np.where(
+        np.abs(h1p - h2p) <= 180, hsum / 2, np.where(hsum < 360, (hsum + 360) / 2, (hsum - 360) / 2)
+    )
+    hbarp = np.where(C1p * C2p == 0, hsum, hbarp)
+
+    T = (
+        1
+        - 0.17 * np.cos(np.radians(hbarp - 30))
+        + 0.24 * np.cos(np.radians(2 * hbarp))
+        + 0.32 * np.cos(np.radians(3 * hbarp + 6))
+        - 0.20 * np.cos(np.radians(4 * hbarp - 63))
+    )
+    d_theta = 30 * np.exp(-(((hbarp - 275) / 25) ** 2))
+    Rc = 2 * np.sqrt(Cbarp**7 / (Cbarp**7 + 25**7))
+    Sl = 1 + (0.015 * (Lbarp - 50) ** 2) / np.sqrt(20 + (Lbarp - 50) ** 2)
+    Sc = 1 + 0.045 * Cbarp
+    Sh = 1 + 0.015 * Cbarp * T
+    Rt = -np.sin(np.radians(2 * d_theta)) * Rc
+    return np.sqrt(
+        (dLp / Sl) ** 2 + (dCp / Sc) ** 2 + (dHp / Sh) ** 2 + Rt * (dCp / Sc) * (dHp / Sh)
+    )
