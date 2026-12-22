@@ -85,6 +85,33 @@ In Xcode:
 2. If the bundle id `com.eaglegalaxies.shadematch` is already taken, change it.
 3. Plug in your iPhone, pick it as the run destination, and press Run.
 
+### Test against this Mac instead of the live site
+
+Use this to try the app before the site is deployed, or to test changes that
+aren't deployed yet. The phone or simulator must be on the same Wi-Fi as the
+Mac. Replace `192.168.1.101` with the Mac's address (`ipconfig getifaddr en0`).
+
+```bash
+# API, reachable from the network
+cd apps/api
+CORS_ORIGINS=http://localhost:3000,http://192.168.1.101:3000 \
+  .venv/bin/uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# Website, reachable from the network (second terminal)
+cd apps/web
+NEXT_PUBLIC_API_URL=http://192.168.1.101:8000 DEV_ALLOWED_ORIGINS=192.168.1.101 \
+  npx next dev -H 0.0.0.0 -p 3000
+
+# Point the iOS app at the Mac, then press Run in Xcode (third terminal)
+cd apps/mobile
+npm run ios:this-mac
+```
+
+The same address also works in Safari on the iPhone. Run `npm run ios:live` to
+point the app back at the live site before archiving it for TestFlight.
+`Info.plist` allows plain-HTTP connections to the local network
+(`NSAllowsLocalNetworking`) only, which the App Store accepts.
+
 ### Share with clients (TestFlight)
 
 1. In Xcode, choose **Product → Archive**, then **Distribute App → App Store

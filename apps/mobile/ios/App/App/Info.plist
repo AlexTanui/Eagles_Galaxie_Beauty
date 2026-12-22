@@ -24,8 +24,15 @@
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
 	<key>NSCameraUsageDescription</key>
 	<string>Eagle Galaxies uses your camera to take a selfie and measure your skin tone. The photo is analysed and then discarded, never stored.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Eagle Galaxies connects to a test server on your local network.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose an existing selfie to measure your skin tone. The photo is analysed and then discarded, never stored.</string>
 	<key>UIApplicationSceneManifest</key>
